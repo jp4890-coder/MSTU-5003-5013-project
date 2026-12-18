@@ -38,6 +38,10 @@
           <button id="intro-start" class="journey-button" type="button" hidden>Start</button>
           <button id="intro-skip" class="reset" type="button" hidden>Skip intro</button>
         </div>
+        <footer class="intro-footer">
+          <small>© 2026 Moodlings</small>
+          <button id="open-privacy-about" class="reset" type="button" aria-haspopup="dialog">Privacy &amp; About</button>
+        </footer>
       </section>
       <section id="returning" class="journey-screen returning" hidden aria-labelledby="returning-title">
         <h1 id="returning-title" tabindex="-1"></h1>
@@ -343,6 +347,14 @@
         <button type="button" data-screen="care"></button>
         <button type="button" data-screen="garden"></button>
       </nav>
+      <dialog id="privacy-about" class="parent-dialog" aria-labelledby="privacy-about-title">
+        <h2 id="privacy-about-title">Privacy &amp; About</h2>
+        <p>Moodlings is a student project designed for children ages 5–7 to explore feelings with a grown-up.</p>
+        <p>Your child’s nickname, avatar, feelings, and activities are saved in this browser. You can clear the garden using <strong>Reset garden</strong>.</p>
+        <form class="parent-controls" method="dialog">
+          <button class="journey-button" type="submit" autofocus>Close</button>
+        </form>
+      </dialog>
       <dialog id="garden-tools-dialog" class="parent-dialog" aria-labelledby="garden-tools-title">
         <div class="garden-shelf-header">
           <h2 id="garden-tools-title">Garden shelf</h2>

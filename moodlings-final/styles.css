@@ -1724,6 +1724,19 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
 .intro-actions .journey-button, .intro-actions .reset { min-height: 44px; margin: 0; }
 .intro-actions .journey-button { display: inline-flex; justify-content: center; align-items: center; width: auto; min-width: 130px; gap: 6px; }
 .intro-actions svg { width: 22px; height: 22px; }
+.intro-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  margin-top: 8px;
+  color: #47594a;
+  font-size: .875rem;
+}
+.intro-footer small, .intro-footer .reset { font-size: inherit; }
+.intro-footer .reset { margin: 0; }
+#privacy-about p { font-size: 1rem; line-height: 1.5; }
 
 .story-celebration {
   width: min(100%, 360px);

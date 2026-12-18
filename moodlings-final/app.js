@@ -536,6 +536,12 @@ const introWatch = document.querySelector("#intro-watch");
 const introStart = document.querySelector("#intro-start");
 const introSkip = document.querySelector("#intro-skip");
 const introStatus = document.querySelector("#intro-status");
+const privacyAbout = document.querySelector("#privacy-about");
+
+document.querySelector("#open-privacy-about").addEventListener("click", () => {
+  if (!introVideo.paused) introVideo.pause();
+  privacyAbout.showModal();
+});
 
 function offerIntroStart() {
   introStart.hidden = false;
@@ -2143,7 +2149,7 @@ document.querySelector("#reset").addEventListener("click", () => {
 
 document.addEventListener("keydown", event => {
   if (event.key.toLowerCase() !== "d" || event.repeat || event.metaKey || event.ctrlKey ||
-      event.altKey || event.target.matches("input, textarea, [contenteditable]") || detail.open || parentGate.open || notebook.open || storyDialog.open || gardenToolsDialog.open || careTogetherDialog.open) return;
+      event.altKey || event.target.matches("input, textarea, [contenteditable]") || detail.open || parentGate.open || notebook.open || storyDialog.open || gardenToolsDialog.open || careTogetherDialog.open || privacyAbout.open) return;
   const samples = [["joy"], ["sadness"], ["anger", "joy"], ["worry"], ["sadness", "worry"], ["anger"], ["joy", "sadness", "worry"], ["worry", "anger", "sadness", "joy"]];
   bedIndex = Math.floor(getBlooms().length / plotsPerBed);
   for (const [index, ids] of samples.entries()) {
