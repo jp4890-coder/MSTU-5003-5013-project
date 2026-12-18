@@ -115,23 +115,22 @@ h3 { font-size: var(--text-body); line-height: 1.3; }
 [hidden] { display: none !important; }
 .topbar { border-color: #e3e4d7; }
 .brand svg { color: #42654b; background: #e2ead8; }
-main:has(.welcome:not([hidden])) { max-width: 1100px; }
+.shell:has(#welcome:not([hidden])) { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.shell:has(#welcome:not([hidden])) .topbar { min-height: 56px; }
+main:has(#welcome:not([hidden])) { max-width: 960px; }
 .welcome {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(30px, 6vw, 86px);
-  align-items: center;
-  margin: 40px 0 0;
-  padding: 18px;
+  margin: clamp(8px, 2svh, 20px) 0 0;
+  padding: clamp(12px, 2.5vw, 26px);
   background: #fffdf6;
   border: 1px solid #e8e7dc;
-  border-radius: 34px;
+  border-radius: 28px;
   box-shadow: 0 12px 36px #3d4a2910;
 }
 .portrait {
+  grid-area: portrait;
   isolation: isolate;
   position: relative;
-  min-height: 530px;
+  min-height: clamp(280px, 50svh, 410px);
   border-radius: 24px;
   overflow: hidden;
   display: grid;
@@ -152,7 +151,7 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   font-size: var(--text-body);
   font-weight: 900;
 }
-.avatar { width: min(75%, 295px); margin-top: 28px; animation: avatar-arrive 600ms ease-out both; }
+.avatar { width: min(75%, 270px, 34svh); margin-top: 16px; animation: avatar-arrive 600ms ease-out both; }
 .avatar-skin { fill: var(--skin); transition: fill 220ms ease; }
 .avatar-shirt { fill: var(--garden-accent); transition: fill 220ms ease; }
 @keyframes avatar-arrive {
@@ -160,15 +159,27 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.profile-form { display: grid; gap: 13px; padding: 24px clamp(10px, 3vw, 38px) 24px 0; }
-.profile-form h1 { margin: 0 0 8px; font-size: var(--text-heading); color: #27392c; }
+.profile-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "portrait name" "portrait hair" "portrait skin" "portrait color" "portrait actions" "portrait privacy";
+  gap: 9px clamp(16px, 4vw, 46px);
+}
+.profile-name { grid-area: name; align-self: center; min-width: 0; display: grid; gap: 4px; }
+.profile-skin { grid-area: skin; }
+.profile-color { grid-area: color; }
+.profile-hair { grid-area: hair; }
+.profile-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.profile-actions .start { flex: 1; }
+.profile-actions .reset { margin: 0; font-size: var(--text-note); padding-inline: 8px; }
 .name-label, .palette h2 { font-size: var(--text-label); font-weight: 850; }
-.name-row { display: flex; gap: 10px; }
+.name-row { display: flex; gap: 6px; }
+.name-row .skip { min-height: 44px; padding-inline: 10px; }
 .name-row input {
   min-width: 0;
   width: 100%;
-  min-height: 53px;
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 6px 10px;
   background: #f7f7ef;
   color: #27392c;
   border: 1px solid #d7ddcd;
@@ -177,8 +188,8 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   font-size: var(--text-body);
 }
 .skip { cursor: pointer; padding: 0 15px; border: 0; border-radius: 13px; background: #edf1e6; color: #36503c; font-weight: 850; }
-.palette { min-width: 0; margin-top: 7px; }
-.palette h2 { margin: 0 0 8px; }
+.palette { min-width: 0; }
+.palette h2 { margin: 0 0 3px; }
 .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .swatch {
   cursor: pointer;
@@ -201,8 +212,7 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 58px;
-  margin-top: 9px;
+  min-height: 46px;
   border: 0;
   border-radius: 16px;
   background: var(--garden-accent);
@@ -213,19 +223,8 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
 }
 .start svg { width: 24px; }
 .start:active { transform: translateY(2px); box-shadow: 0 2px 0 #26382d; }
-.privacy { color: #526251; font-size: var(--text-note); line-height: 1.45; text-align: center; margin: 1px 0 0; }
+.privacy { grid-area: privacy; color: #526251; font-size: .8125rem; line-height: 1.25; text-align: center; margin: 0; }
 #question { color: var(--garden-accent); }
-
-@media (max-width: 800px) {
-  .welcome { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; padding: 12px; border-radius: 25px; }
-  .portrait { min-height: 219px; border-radius: 17px; }
-  .portrait-label { top: 10px; }
-  .avatar { width: 133px; margin-top: 44px; }
-  .profile-form { padding: 12px 8px; }
-}
-@media (max-width: 380px) {
-  .swatches { grid-template-columns: repeat(3, minmax(46px, 1fr)); }
-}
 
 #check-in { width: min(100%, 620px); margin-inline: auto; text-align: center; }
 #question { overflow-wrap: anywhere; }
@@ -503,9 +502,11 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
 [data-hair="long"] .hair-long, [data-hair="puffs"] .hair-puffs { display: inline; }
 .hair-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .hair-options button {
-  min-height: 59px;
-  display: grid;
-  justify-items: center;
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
   padding: 3px;
   border: 2px solid transparent;
   border-radius: 12px;
@@ -515,7 +516,7 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   cursor: pointer;
 }
 .hair-options button[aria-pressed="true"] { border-color: #314b38; }
-.hair-options svg { width: 42px; height: 36px; }
+.hair-options svg { width: 30px; height: 30px; flex: none; }
 .activity-answer button { display: grid; justify-items: center; gap: 4px; }
 .activity-answer svg { width: 32px; height: 32px; }
 .practice-scene.clapping .practice-character { animation: clap-bounce var(--practice-time) ease-in-out; }
@@ -798,13 +799,14 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   .garden-landscape { aspect-ratio: .9; }
 }
 
-.welcome > .welcome-intro { grid-column: 1 / -1; display: grid; gap: 6px; text-align: center; padding: 12px 4px 0; }
+.welcome > .welcome-intro { display: grid; gap: 4px; text-align: center; margin-bottom: 13px; }
 .welcome-intro h1 {
   margin: 0;
   font-size: var(--text-title);
   line-height: 1.12;
   letter-spacing: -.025em;
 }
+#welcome-title:focus { outline: none; }
 .welcome-intro .welcome-subtitle {
   font-size: var(--text-body);
   line-height: 1.18;
@@ -841,7 +843,6 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
 .garden-treasures .garden-decoration-tray:empty { display: none; }
 @media (max-width: 650px) { .garden-tools { grid-template-columns: 1fr; } }
 
-.welcome:has(> .welcome-intro) { row-gap: 16px; }
 .gardener-caption {
   position: absolute;
   bottom: 16px;
@@ -853,9 +854,50 @@ main:has(.welcome:not([hidden])) { max-width: 1100px; }
   font-size: var(--text-label);
   font-weight: 800;
 }
-@media (max-width: 800px) {
-  .portrait:has(.gardener-caption:not([hidden])) { min-height: 254px; padding-bottom: 34px; }
-  .gardener-caption { bottom: 9px; }
+@media (max-width: 700px) {
+  .shell:has(#welcome:not([hidden])) { width: min(460px, calc(100% - 16px)); }
+  .shell:has(#welcome:not([hidden])) .topbar { min-height: 50px; }
+  .welcome { margin-top: 8px; padding: 10px 7px; border-radius: 20px; }
+  .welcome > .welcome-intro { margin-bottom: 8px; }
+  .welcome-intro h1 { font-size: clamp(1.25rem, 5.35vw, 1.625rem); }
+  .welcome-intro .welcome-subtitle { font-size: .9375rem; }
+  .profile-form {
+    grid-template-columns: clamp(98px, 29vw, 132px) minmax(0, 1fr);
+    grid-template-areas: "portrait name" "portrait hair" "skin skin" "color color" "actions actions" "privacy privacy";
+    gap: 7px 10px;
+  }
+  .portrait { min-height: 108px; padding: 4px 2px; border-radius: 14px; align-content: center; gap: 1px; }
+  .portrait-label, .gardener-caption { position: static; max-width: 100%; padding: 2px 6px; text-align: center; font-size: .75rem; line-height: 1.15; }
+  .portrait-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .avatar { width: clamp(58px, 17vw, 88px); margin-top: 0; }
+  .swatches { gap: 4px; }
+  .hair-options { gap: 4px; }
+  .hair-options button { flex-direction: column; gap: 1px; padding: 2px 1px; font-size: .8125rem; line-height: 1.1; }
+  .hair-options svg { width: 22px; height: 22px; }
+}
+@media (max-width: 700px) and (max-height: 540px) {
+  .shell:has(#welcome:not([hidden])) { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  .shell:has(#welcome:not([hidden])) .topbar { min-height: 45px; }
+  .welcome { margin-top: 6px; padding-block: 7px; }
+  .welcome > .welcome-intro { margin-bottom: 6px; }
+  .welcome-intro .welcome-subtitle { display: none; }
+  .profile-form { row-gap: 5px; }
+}
+@media (min-width: 701px) and (max-height: 530px) {
+  .shell:has(#welcome:not([hidden])) { width: min(1120px, calc(100% - 24px)); }
+  .shell:has(#welcome:not([hidden])) .topbar { min-height: 46px; }
+  .welcome { padding: 10px 12px; }
+  .welcome-intro h1 { font-size: 1.5rem; }
+  .profile-form {
+    grid-template-columns: minmax(106px, .55fr) repeat(2, minmax(0, 1.35fr));
+    grid-template-areas: "portrait name hair" "portrait skin color" "portrait actions actions" "portrait privacy privacy";
+    gap: 7px 10px;
+  }
+  .portrait { min-height: 0; border-radius: 16px; }
+  .portrait-label { top: 8px; }
+  .avatar { margin-top: 0; }
+  .gardener-caption { bottom: 7px; text-align: center; }
+  .swatches { gap: 3px; }
 }
 
 .feeling-bridge {

@@ -55,64 +55,68 @@
           <h1 id="welcome-title" tabindex="-1">Welcome to your Feeling Garden!</h1>
           <p id="welcome-subtitle" class="welcome-subtitle">Let’s see how you feel today.</p>
         </div>
-        <div class="portrait">
-          <svg class="portrait-art" viewBox="0 0 470 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="470" height="510" fill="#dce9d4"/>
-            <circle cx="235" cy="241" r="155" fill="#ebf0df"/>
-            <path d="M0 390Q112 343 246 400T470 386V510H0Z" fill="#c8dbbc"/>
-            <path d="M0 438Q97 392 237 435T470 420V510H0Z" fill="#afc9a5"/>
-            <g fill="none" stroke="#608063" stroke-width="3" stroke-linecap="round">
-              <path d="M76 450q-5-45 1-74m-1 57q-19-19-29-15m29 6q17-22 28-20M398 438q8-33 2-68m0 46q-17-19-29-16m31 9q13-18 24-18"/>
-            </g>
-            <g fill="#f2cc74"><path d="M77 382c-29-7-26-25-11-20-2-16 19-17 20-1 18-5 16 16-9 21Z"/><path d="M400 378c-23-7-23-23-10-20-1-14 15-15 18-1 16-4 15 14-8 21Z"/></g>
-            <g fill="#fff9e4"><path d="M77 142q0 17 17 17-17 0-17 17 0-17-17-17 17 0 17-17Zm312 64q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13Z"/><circle cx="107" cy="235" r="4"/><circle cx="355" cy="114" r="5"/></g>
-          </svg>
-          <div class="portrait-label" id="avatar-name">Me</div>
-          <svg class="avatar" viewBox="0 0 240 280" role="img" aria-label="Your avatar">
-            <g id="avatar-drawing">
-            <ellipse cx="120" cy="258" rx="83" ry="13" fill="#587657" opacity=".19"/>
-            <path class="avatar-legs" d="M91 198v45h18l11-31 11 31h18v-45Z" fill="#444661"/>
-            <path class="gardener-left-foot" d="M90 236h20v15H76q-1-12 14-15Z" fill="#343747"/>
-            <path class="demo-step-foot" d="M150 236h-20v15h34q1-12-14-15Z" fill="#343747"/>
-            <path class="avatar-skin resting-arms" d="M67 166q-15 6-22 32a10 10 0 0 0 19 6l17-28Z"/>
-            <path class="avatar-skin resting-arms resting-arm-right" d="M173 166q15 6 22 32a10 10 0 0 1-19 6l-17-28Z"/>
-            <path class="avatar-shirt" d="M98 143h44q31 2 41 30l-24 13-7-10v44H88v-44l-7 10-24-13q10-28 41-30Z"/>
-            <path d="M94 209h52" fill="none" stroke="#23263c" stroke-width="2" opacity=".2" stroke-linecap="round"/>
-            <path class="avatar-skin" d="M108 128h24v20a12 12 0 0 1-24 0Z"/>
-            <g class="avatar-head">
-            <path class="hair-style hair-long" d="M59 72Q54 39 88 28q29-17 60-3 30 10 33 47l8 65q-12 23-34 13l-8-45H91l-8 44q-24 10-36-4Z" fill="#3b292c"/>
-            <g class="hair-style hair-puffs" fill="#3b292c"><circle cx="65" cy="48" r="27"/><circle cx="173" cy="45" r="25"/><circle cx="59" cy="42" r="13"/><circle cx="178" cy="40" r="14"/></g>
-            <path d="M61 89c-7-39 18-66 55-66q25-5 41 9 29 12 22 59Z" fill="#3b292c"/>
-            <path class="avatar-skin" d="M70 87a12 12 0 1 0 0 23h100a12 12 0 1 0 0-23Z"/>
-            <path class="avatar-skin" d="M68 80q32-2 61-26 18 20 43 25v19a52 49 0 0 1-104 0Z"/>
-            <g class="resting-expression" fill="#382b2d"><ellipse cx="100" cy="95" rx="4" ry="6"/><ellipse cx="140" cy="95" rx="4" ry="6"/></g>
-            <path class="resting-expression" d="M111 112q9 9 18 0" fill="none" stroke="#503538" stroke-width="3" stroke-linecap="round"/>
-            <g fill="#b83f4c" opacity=".26"><ellipse cx="85" cy="107" rx="7" ry="4"/><ellipse cx="155" cy="107" rx="7" ry="4"/></g>
-            </g>
-            </g>
-          </svg>
-          <p id="gardener-caption" class="gardener-caption">You’re the gardener!</p>
-        </div>
         <form id="profile-form" class="profile-form">
-          <label class="name-label" for="name">What's your name?</label>
-          <div class="name-row">
-            <input id="name" name="name" type="text" maxlength="12" placeholder="Me" autocomplete="off" aria-describedby="privacy-note">
-            <button class="skip" type="button" id="skip">Skip</button>
+          <div class="portrait">
+            <svg class="portrait-art" viewBox="0 0 470 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="470" height="510" fill="#dce9d4"/>
+              <circle cx="235" cy="241" r="155" fill="#ebf0df"/>
+              <path d="M0 390Q112 343 246 400T470 386V510H0Z" fill="#c8dbbc"/>
+              <path d="M0 438Q97 392 237 435T470 420V510H0Z" fill="#afc9a5"/>
+              <g fill="none" stroke="#608063" stroke-width="3" stroke-linecap="round">
+                <path d="M76 450q-5-45 1-74m-1 57q-19-19-29-15m29 6q17-22 28-20M398 438q8-33 2-68m0 46q-17-19-29-16m31 9q13-18 24-18"/>
+              </g>
+              <g fill="#f2cc74"><path d="M77 382c-29-7-26-25-11-20-2-16 19-17 20-1 18-5 16 16-9 21Z"/><path d="M400 378c-23-7-23-23-10-20-1-14 15-15 18-1 16-4 15 14-8 21Z"/></g>
+              <g fill="#fff9e4"><path d="M77 142q0 17 17 17-17 0-17 17 0-17-17-17 17 0 17-17Zm312 64q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13Z"/><circle cx="107" cy="235" r="4"/><circle cx="355" cy="114" r="5"/></g>
+            </svg>
+            <div class="portrait-label" id="avatar-name">Me</div>
+            <svg class="avatar" viewBox="0 0 240 280" role="img" aria-label="Your avatar">
+              <g id="avatar-drawing">
+              <ellipse cx="120" cy="258" rx="83" ry="13" fill="#587657" opacity=".19"/>
+              <path class="avatar-legs" d="M91 198v45h18l11-31 11 31h18v-45Z" fill="#444661"/>
+              <path class="gardener-left-foot" d="M90 236h20v15H76q-1-12 14-15Z" fill="#343747"/>
+              <path class="demo-step-foot" d="M150 236h-20v15h34q1-12-14-15Z" fill="#343747"/>
+              <path class="avatar-skin resting-arms" d="M67 166q-15 6-22 32a10 10 0 0 0 19 6l17-28Z"/>
+              <path class="avatar-skin resting-arms resting-arm-right" d="M173 166q15 6 22 32a10 10 0 0 1-19 6l-17-28Z"/>
+              <path class="avatar-shirt" d="M98 143h44q31 2 41 30l-24 13-7-10v44H88v-44l-7 10-24-13q10-28 41-30Z"/>
+              <path d="M94 209h52" fill="none" stroke="#23263c" stroke-width="2" opacity=".2" stroke-linecap="round"/>
+              <path class="avatar-skin" d="M108 128h24v20a12 12 0 0 1-24 0Z"/>
+              <g class="avatar-head">
+              <path class="hair-style hair-long" d="M59 72Q54 39 88 28q29-17 60-3 30 10 33 47l8 65q-12 23-34 13l-8-45H91l-8 44q-24 10-36-4Z" fill="#3b292c"/>
+              <g class="hair-style hair-puffs" fill="#3b292c"><circle cx="65" cy="48" r="27"/><circle cx="173" cy="45" r="25"/><circle cx="59" cy="42" r="13"/><circle cx="178" cy="40" r="14"/></g>
+              <path d="M61 89c-7-39 18-66 55-66q25-5 41 9 29 12 22 59Z" fill="#3b292c"/>
+              <path class="avatar-skin" d="M70 87a12 12 0 1 0 0 23h100a12 12 0 1 0 0-23Z"/>
+              <path class="avatar-skin" d="M68 80q32-2 61-26 18 20 43 25v19a52 49 0 0 1-104 0Z"/>
+              <g class="resting-expression" fill="#382b2d"><ellipse cx="100" cy="95" rx="4" ry="6"/><ellipse cx="140" cy="95" rx="4" ry="6"/></g>
+              <path class="resting-expression" d="M111 112q9 9 18 0" fill="none" stroke="#503538" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#b83f4c" opacity=".26"><ellipse cx="85" cy="107" rx="7" ry="4"/><ellipse cx="155" cy="107" rx="7" ry="4"/></g>
+              </g>
+              </g>
+            </svg>
+            <p id="gardener-caption" class="gardener-caption">You’re the gardener!</p>
           </div>
-          <div class="palette" role="group" aria-labelledby="skin-label">
-            <h2 id="skin-label">Skin tone</h2>
-            <div class="swatches" id="skin-options"></div>
+          <div class="profile-name">
+            <label class="name-label" for="name">What's your name?</label>
+            <div class="name-row">
+              <input id="name" name="name" type="text" maxlength="12" placeholder="Me" autocomplete="off" aria-describedby="privacy-note">
+              <button class="skip" type="button" id="skip">Skip</button>
+            </div>
           </div>
-          <div class="palette" role="group" aria-labelledby="color-label">
-            <h2 id="color-label">Favorite color</h2>
-            <div class="swatches" id="color-options"></div>
-          </div>
-          <div class="palette" role="group" aria-labelledby="hair-label">
+          <div class="palette profile-hair" role="group" aria-labelledby="hair-label">
             <h2 id="hair-label">Hair</h2>
             <div class="hair-options" id="hair-options"></div>
           </div>
-          <button class="start" id="save-profile" type="submit">Start</button>
-          <button id="profile-parent" class="reset" type="button" hidden>Parent’s view</button>
+          <div class="palette profile-skin" role="group" aria-labelledby="skin-label">
+            <h2 id="skin-label">Skin tone</h2>
+            <div class="swatches" id="skin-options"></div>
+          </div>
+          <div class="palette profile-color" role="group" aria-labelledby="color-label">
+            <h2 id="color-label">Favorite color</h2>
+            <div class="swatches" id="color-options"></div>
+          </div>
+          <div class="profile-actions">
+            <button class="start" id="save-profile" type="submit">Start</button>
+            <button id="profile-parent" class="reset" type="button" hidden>Parent’s view</button>
+          </div>
           <p class="privacy" id="privacy-note">Use a nickname or initials. Your garden stays on this device.</p>
         </form>
       </section>
