@@ -876,7 +876,6 @@ function renderScreen(id, focus) {
     document.querySelector("#welcome-subtitle").hidden = editingProfile;
     document.querySelector("#gardener-caption").hidden = editingProfile;
     document.querySelector("#save-profile").textContent = editingProfile ? "Save profile" : "Start";
-    document.querySelector("#profile-parent").hidden = !editingProfile;
   }
   if (id === "returning") {
     document.querySelector("#returning-title").textContent = `Welcome back, ${profile.name}!`;
@@ -2020,7 +2019,6 @@ function openGate(event) {
   parentGate.showModal();
 }
 
-document.querySelector("#profile-parent").addEventListener("click", openGate);
 document.querySelector("#garden-parent").addEventListener("click", openGate);
 holdGate.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;

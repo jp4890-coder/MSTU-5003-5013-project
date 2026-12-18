@@ -169,9 +169,7 @@ main:has(#welcome:not([hidden])) { max-width: 960px; }
 .profile-skin { grid-area: skin; }
 .profile-color { grid-area: color; }
 .profile-hair { grid-area: hair; }
-.profile-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-.profile-actions .start { flex: 1; }
-.profile-actions .reset { margin: 0; font-size: var(--text-note); padding-inline: 8px; }
+.profile-form > .start { grid-area: actions; }
 .name-label, .palette h2 { font-size: var(--text-label); font-weight: 850; }
 .name-row { display: flex; gap: 6px; }
 .name-row .skip { min-height: 44px; padding-inline: 10px; }
